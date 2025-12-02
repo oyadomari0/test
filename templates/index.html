@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Communication Tracker</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            margin: 2em;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+        form {
+            margin-bottom: 2em;
+        }
+        form input, form select {
+            margin-bottom: 1em;
+            padding: 8px;
+            width: 100%;
+        }
+        form button {
+            padding: 10px 15px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <h1>Communication Tracker</h1>
+
+    <h2>Add New Communication</h2>
+    <form action="/add" method="post">
+        <input type="date" name="date" required>
+        <input type="text" name="counterpart" placeholder="Counterpart" required>
+        <input type="text" name="summary" placeholder="Summary" required>
+        <input type="text" name="action" placeholder="Action">
+        <select name="status">
+            <option value="open">Open</option>
+            <option value="in progress">In Progress</option>
+            <option value="closed">Closed</option>
+        </select>
+        <input type="text" name="project_name" placeholder="Project Name" required>
+        <button type="submit">Add Communication</button>
+    </form>
+
+    <h2>Communication History</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Counterpart</th>
+                <th>Summary</th>
+                <th>Action</th>
+                <th>Status</th>
+                <th>Project Name</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for comm in communications %}
+            <tr>
+                <td>{{ comm.date }}</td>
+                <td>{{ comm.counterpart }}</td>
+                <td>{{ comm.summary }}</td>
+                <td>{{ comm.action }}</td>
+                <td>{{ comm.status }}</td>
+                <td>{{ comm.project_name }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>
